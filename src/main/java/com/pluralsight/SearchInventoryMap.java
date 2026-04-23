@@ -11,18 +11,34 @@ public class SearchInventoryMap {
         loadInventory();
         Scanner scanner = new Scanner(System.in);
 
-        
+        boolean run  = true;
 
-        System.out.print("What item are you interested in? ");
-        String productName = scanner.nextLine();
-        Products matchedProduct = inventory.get(productName);
-        if (matchedProduct == null) {
-            System.out.println("We don't carry that product");
-            return;
+
+            while (run) {
+
+                System.out.print("What item are you interested in? ");
+                String productName = scanner.nextLine();
+                Products matchedProduct = inventory.get(productName.toUpperCase());
+                if (matchedProduct == null) {
+                    System.out.println("We don't carry that product");
+                    continue;
+                }
+                System.out.printf("We carry %s and the price is $%.2f%n",
+                        matchedProduct.getName(), matchedProduct.getPrice());
+
+                System.out.print("Do you want to search again?(yes/no)");
+                String search = scanner.nextLine();
+
+                if (search.equalsIgnoreCase("no")) {
+                    run = false;
+                }
+
         }
-        System.out.printf("We carry %s and the price is $%.2f",
-                matchedProduct.getName(), matchedProduct.getPrice());
+
+
+
     }
+
 
 
      public static HashMap<String, Products> inventory = new HashMap<>() ;
@@ -38,7 +54,7 @@ public class SearchInventoryMap {
                   String name = values[1];
                   double price = Double.parseDouble(values[2]);
                   Products product = new Products(id, name, price);
-                  inventory.put(name, product);
+                  inventory.put(name.toUpperCase(), product);
               }
               bufferedReader.close();
           }catch (IOException e) {
