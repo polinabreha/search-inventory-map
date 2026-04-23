@@ -39,11 +39,9 @@ public class SearchInventoryMap {
 
     }
 
-
-
      public static HashMap<String, Products> inventory = new HashMap<>() ;
 
-      public static HashMap<String, Products> loadInventory()  {
+      public static void loadInventory()  {
           try {
               BufferedReader bufferedReader = new BufferedReader(
                       new FileReader("src/main/resources/inventory.csv"));
@@ -61,10 +59,6 @@ public class SearchInventoryMap {
               e.printStackTrace();
           }
 
-
-
-
-         return inventory;
     }
 
 
